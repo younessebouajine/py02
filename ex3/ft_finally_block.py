@@ -7,7 +7,7 @@ class PlantError(GardenError):
     pass
 
 
-def water_plants(plant_list: list):
+def water_plants(plant_list: list) -> None:
     valid_plants = ["tomato", "lettuce", "carrots"]
     print("Opening watering system")
     try:
