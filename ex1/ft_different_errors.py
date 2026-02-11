@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+
 def garden_operations(operation: str) -> None:
     if operation == "value":
         int("abc")
@@ -7,51 +8,40 @@ def garden_operations(operation: str) -> None:
     elif operation == "file":
         open("missing.txt", "r")
     elif operation == "key":
-        plants = {"onioin": 1}
+        plants = {"onion": 1}
         plants["missing_plant"]
 
 
-def test_error_types():
+def test_error_types() -> None:
+    print("Testing ValueError...")
     try:
         garden_operations("value")
-    except ValueError:
-        message = (
-            "Testing ValueError...\n"
-            "Caught ValueError: invalid literal for int()\n"
-        )
-        print(message)
+    except ValueError as e:
+        print(f"Caught ValueError: {e}\n")
+
+    print("Testing ZeroDivisionError...")
     try:
         garden_operations("zero")
-    except ZeroDivisionError:
-        message1 = (
-            "Testing ZeroDivisionError...\n"
-            "Caught ZeroDivisionError: division by zero\n"
-        )
-        print(message1)
+    except ZeroDivisionError as e:
+        print(f"Caught ZeroDivisionError: {e}\n")
+
+    print("Testing FileNotFoundError...")
     try:
         garden_operations("file")
     except FileNotFoundError:
-        message3 = (
-            "Testing FileNotFoundError...\n"
-            "Caught FileNotFoundError: No such file 'missing.txt'\n"
-        )
-        print(message3)
+        print("Caught FileNotFoundError: No such file 'missing.txt'\n")
+
+    print("Testing KeyError...")
     try:
         garden_operations("key")
-    except KeyError:
-        message4 = (
-            "Testing KeyError...\n"
-            "Caught KeyError: 'missing\\_plant'\n"
-        )
-        print(message4)
+    except KeyError as e:
+        print(f"Caught KeyError: {e}\n")
+
+    print("Testing multiple errors together...")
     try:
         garden_operations("value")
     except (ValueError, ZeroDivisionError, FileNotFoundError, KeyError):
-        message5 = (
-            "Testing multiple errors together...\n"
-            "Caught an error, but program continues!\n"
-        )
-        print(message5)
+        print("Caught an error, but program continues!\n")
 
 
 if __name__ == "__main__":

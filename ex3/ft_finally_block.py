@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+
 class GardenError(Exception):
     pass
 
@@ -19,7 +20,7 @@ def water_plants(plant_list: list) -> None:
         print("Closing watering system (cleanup)")
 
 
-def test_watering_system():
+def test_watering_system() -> None:
     print("Testing normal watering...")
     try:
         plants = ["tomato", "lettuce", "carrots"]
@@ -27,16 +28,17 @@ def test_watering_system():
         print("Watering completed successfully!")
     except PlantError as e:
         print(f"Error: {e}")
+
     print("\nTesting with error...")
     try:
-        plants = ["tomato", "lettuce", None, "carrots"]
+        plants = ["tomato", None, "lettuce", "carrots"]
         water_plants(plants)
         print("Watering completed successfully!")
     except PlantError as e:
         print(f"Error: {e}")
 
 
-def main():
+def main() -> None:
     print("=== Garden Watering System ===\n")
     test_watering_system()
     print("\nCleanup always happens, even with errors!")

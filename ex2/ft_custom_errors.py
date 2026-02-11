@@ -1,4 +1,5 @@
-#! /usr/bin/env python3
+#!/usr/bin/env python3
+
 class GardenError(Exception):
     pass
 
@@ -11,7 +12,7 @@ class WaterError(GardenError):
     pass
 
 
-def check_plant(plant_name: str, is_healthy: str) -> None:
+def check_plant(plant_name: str, is_healthy: bool) -> None:
     if not is_healthy:
         raise PlantError(f"The {plant_name} plant is wilting!")
     print(f"The {plant_name} plant is healthy!")
@@ -24,19 +25,20 @@ def check_water(water_level: int) -> None:
 
 
 def main() -> None:
-    print("=== Custom Garden Errors Demo ===")
+    print("Testing PlantError...")
     try:
         check_plant("tomato", is_healthy=False)
     except PlantError as e:
         print(f"Caught PlantError: {e}")
 
-    print("\nTesting WaterError...")
+    print("Testing WaterError...")
     try:
         check_water(water_level=5)
     except WaterError as e:
         print(f"Caught WaterError: {e}")
 
-    print("\nTesting catching all garden errors...")
+    print("Testing catching all garden errors...")
+
     try:
         check_plant("tomato", is_healthy=False)
     except GardenError as e:
@@ -47,8 +49,8 @@ def main() -> None:
     except GardenError as e:
         print(f"Caught a garden error: {e}")
 
-    print("\nAll custom error types work correctly!")
-
 
 if __name__ == "__main__":
+    print("=== Custom Garden Errors Demo ===")
     main()
+    print("All custom error types work correctly!")
